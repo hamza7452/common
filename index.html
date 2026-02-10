@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Teddy Day 🧸❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            cursor: none;
+            background: linear-gradient(135deg, #ffd1dc 0%, #e6d5f5 50%, #fff4e6 100%);
+            position: relative;
+        }
+        
+        /* Animated gradient background */
+        .gradient-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                #ffd1dc 0%, 
+                #f8d4e8 25%, 
+                #e6d5f5 50%, 
+                #f5e6ff 75%, 
+                #fff4e6 100%
+            );
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            z-index: 1;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Bokeh particles */
+        .bokeh-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+        
+        .bokeh {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.6) 0%, rgba(255, 182, 193, 0.3) 50%, transparent 70%);
+            animation: float linear infinite;
+            opacity: 0;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) scale(1);
+                opacity: 0;
+            }
+        }
+        
+        /* Custom cursor */
+        .custom-cursor {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 105, 180, 0.8), rgba(255, 192, 203, 0.4));
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.2s ease;
+            box-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+        }
+        
+        .cursor-trail {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 105, 180, 0.5);
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.15s ease;
+        }
+        
+        /* Main container */
+        .container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+        }
+        
+        /* Text elements */
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: #ff69b4;
+            text-align: center;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeInDown 1.5s ease forwards;
+            text-shadow: 0 4px 15px rgba(255, 105, 180, 0.3);
+            position: relative;
+            z-index: 5;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 3D Canvas container */
+        .canvas-container {
+            width: 100%;
+            max-width: 600px;
+            height: 500px;
+            position: relative;
+            z-index: 4;
+            margin: 2rem 0;
+        }
+        
+        #teddy-canvas {
+            width: 100%;
+            height: 100%;
+            cursor: grab;
+        }
+        
+        #teddy-canvas:active {
+            cursor: grabbing;
+        }
+        
+        /* Glow effect behind teddy */
+        .teddy-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 182, 193, 0.4) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: pulse 3s ease-in-out infinite;
+            z-index: 3;
+            pointer-events: none;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.6;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+                opacity: 0.8;
+            }
+        }
+        
+        /* Subtitle */
+        .subtitle {
+            font-family: 'Quicksand', sans-serif;
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: #c94b7a;
+            text-align: center;
+            max-width: 600px;
+            padding: 0 2rem;
+            opacity: 0;
+            animation: fadeInUp 1.5s ease 0.5s forwards;
+            position: relative;
+            z-index: 5;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Floating hearts */
+        .heart-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 6;
+            overflow: hidden;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            animation: floatHeart 4s ease-in-out;
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-200px) scale(1.5) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Glassmorphism info card */
+        .info-card {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1.5rem 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(255, 105, 180, 0.15);
+            z-index: 5;
+            opacity: 0;
+            animation: fadeInUp 1.5s ease 1s forwards;
+        }
+        
+        .info-text {
+            font-size: 0.9rem;
+            color: #8b5a7d;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .canvas-container {
+                height: 400px;
+                max-width: 90%;
+            }
+            
+            .info-card {
+                bottom: 2rem;
+                padding: 1rem 2rem;
+                width: 90%;
+            }
+            
+            body {
+                cursor: auto;
+            }
+            
+            .custom-cursor,
+            .cursor-trail {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated gradient background -->
+    <div class="gradient-bg"></div>
+    
+    <!-- Bokeh particles -->
+    <div class="bokeh-container" id="bokeh-container"></div>
+    
+    <!-- Custom cursor -->
+    <div class="custom-cursor" id="cursor"></div>
+    <div class="cursor-trail" id="cursor-trail"></div>
+    
+    <!-- Floating hearts container -->
+    <div class="heart-container" id="heart-container"></div>
+    
+    <!-- Main content -->
+    <div class="container">
+        <h1 class="title">Happy Teddy Day 🧸❤️</h1>
+        
+        <div class="canvas-container">
+            <div class="teddy-glow"></div>
+            <canvas id="teddy-canvas"></canvas>
+        </div>
+        
+        <p class="subtitle">Sending you a soft hug you can almost feel.</p>
+        
+        <div class="info-card">
+            <p class="info-text">✨ Drag to rotate • Click to hug ✨</p>
+        </div>
+    </div>
+
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <script>
+        // Custom cursor
+        const cursor = document.getElementById('cursor');
+        const cursorTrail = document.getElementById('cursor-trail');
+        let mouseX = 0, mouseY = 0;
+        let trailX = 0, trailY = 0;
+        
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursor.style.left = mouseX - 10 + 'px';
+            cursor.style.top = mouseY - 10 + 'px';
+        });
+        
+        function animateTrail() {
+            trailX += (mouseX - trailX) * 0.1;
+            trailY += (mouseY - trailY) * 0.1;
+            cursorTrail.style.left = trailX - 4 + 'px';
+            cursorTrail.style.top = trailY - 4 + 'px';
+            requestAnimationFrame(animateTrail);
+        }
+        animateTrail();
+        
+        // Bokeh particles
+        function createBokeh() {
+            const container = document.getElementById('bokeh-container');
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const bokeh = document.createElement('div');
+                    bokeh.className = 'bokeh';
+                    const size = Math.random() * 100 + 50;
+                    bokeh.style.width = size + 'px';
+                    bokeh.style.height = size + 'px';
+                    bokeh.style.left = Math.random() * 100 + '%';
+                    bokeh.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                    bokeh.style.animationDelay = Math.random() * 5 + 's';
+                    container.appendChild(bokeh);
+                }, i * 200);
+            }
+        }
+        createBokeh();
+        
+        // Three.js Scene Setup
+        const canvas = document.getElementById('teddy-canvas');
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(50, canvas.clientWidth / canvas.clientHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ 
+            canvas: canvas, 
+            alpha: true, 
+            antialias: true 
+        });
+        
+        renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+        renderer.setClearColor(0x000000, 0);
+        renderer.shadowMap.enabled = true;
+        camera.position.set(0, 0, 8);
+        camera.lookAt(0, 0, 0);
+        
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
+        scene.add(ambientLight);
+        
+        const directionalLight = new THREE.DirectionalLight(0xffffff, 1.5);
+        directionalLight.position.set(5, 5, 5);
+        scene.add(directionalLight);
+        
+        const directionalLight2 = new THREE.DirectionalLight(0xffb6c1, 0.8);
+        directionalLight2.position.set(-5, 3, 5);
+        scene.add(directionalLight2);
+        
+        const pointLight = new THREE.PointLight(0xffc0cb, 1.2, 100);
+        pointLight.position.set(0, 5, 5);
+        scene.add(pointLight);
+        
+        // Create Teddy Bear
+        let teddy = { parts: {} };
+        let mixer;
+        const clock = new THREE.Clock();
+        
+        function createTeddyBear() {
+            const group = new THREE.Group();
+            
+            // Materials
+            const teddyMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0xd4a574,
+                roughness: 0.8,
+                metalness: 0.2
+            });
+            
+            const faceMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0xf5deb3,
+                roughness: 0.9
+            });
+            
+            const eyeMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0x000000,
+                roughness: 0.3,
+                metalness: 0.7
+            });
+            
+            const noseMaterial = new THREE.MeshStandardMaterial({ 
+                color: 0x8b4513,
+                roughness: 0.5
+            });
+            
+            // Body
+            const bodyGeometry = new THREE.SphereGeometry(1, 32, 32);
+            bodyGeometry.scale(1, 1.2, 0.9);
+            const body = new THREE.Mesh(bodyGeometry, teddyMaterial);
+            body.position.y = 0;
+            group.add(body);
+            
+            // Head
+            const headGeometry = new THREE.SphereGeometry(0.8, 32, 32);
+            const head = new THREE.Mesh(headGeometry, teddyMaterial);
+            head.position.y = 1.5;
+            group.add(head);
+            teddy.parts.head = head;
+            
+            // Face
+            const faceGeometry = new THREE.SphereGeometry(0.5, 32, 32);
+            faceGeometry.scale(1, 0.8, 0.3);
+            const face = new THREE.Mesh(faceGeometry, faceMaterial);
+            face.position.set(0, 1.4, 0.5);
+            group.add(face);
+            
+            // Eyes
+            const eyeGeometry = new THREE.SphereGeometry(0.1, 16, 16);
+            const leftEye = new THREE.Mesh(eyeGeometry, eyeMaterial);
+            leftEye.position.set(-0.25, 1.6, 0.7);
+            group.add(leftEye);
+            
+            const rightEye = new THREE.Mesh(eyeGeometry, eyeMaterial);
+            rightEye.position.set(0.25, 1.6, 0.7);
+            group.add(rightEye);
+            
+            // Nose
+            const noseGeometry = new THREE.SphereGeometry(0.12, 16, 16);
+            noseGeometry.scale(1, 0.7, 0.8);
+            const nose = new THREE.Mesh(noseGeometry, noseMaterial);
+            nose.position.set(0, 1.35, 0.75);
+            group.add(nose);
+            
+            // Ears
+            const earGeometry = new THREE.SphereGeometry(0.3, 32, 32);
+            const leftEar = new THREE.Mesh(earGeometry, teddyMaterial);
+            leftEar.position.set(-0.6, 2, 0);
+            group.add(leftEar);
+            
+            const rightEar = new THREE.Mesh(earGeometry, teddyMaterial);
+            rightEar.position.set(0.6, 2, 0);
+            group.add(rightEar);
+            
+            // Arms (using cylinder with sphere ends to simulate capsule)
+            const armGroup1 = new THREE.Group();
+            const armCylinder1 = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.25, 0.25, 0.8, 16),
+                teddyMaterial
+            );
+            const armTop1 = new THREE.Mesh(
+                new THREE.SphereGeometry(0.25, 16, 16),
+                teddyMaterial
+            );
+            armTop1.position.y = 0.4;
+            const armBottom1 = new THREE.Mesh(
+                new THREE.SphereGeometry(0.25, 16, 16),
+                teddyMaterial
+            );
+            armBottom1.position.y = -0.4;
+            armGroup1.add(armCylinder1);
+            armGroup1.add(armTop1);
+            armGroup1.add(armBottom1);
+            armGroup1.position.set(-1, 0.3, 0);
+            armGroup1.rotation.z = Math.PI / 6;
+            group.add(armGroup1);
+            teddy.parts.leftArm = armGroup1;
+            
+            const armGroup2 = new THREE.Group();
+            const armCylinder2 = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.25, 0.25, 0.8, 16),
+                teddyMaterial
+            );
+            const armTop2 = new THREE.Mesh(
+                new THREE.SphereGeometry(0.25, 16, 16),
+                teddyMaterial
+            );
+            armTop2.position.y = 0.4;
+            const armBottom2 = new THREE.Mesh(
+                new THREE.SphereGeometry(0.25, 16, 16),
+                teddyMaterial
+            );
+            armBottom2.position.y = -0.4;
+            armGroup2.add(armCylinder2);
+            armGroup2.add(armTop2);
+            armGroup2.add(armBottom2);
+            armGroup2.position.set(1, 0.3, 0);
+            armGroup2.rotation.z = -Math.PI / 6;
+            group.add(armGroup2);
+            teddy.parts.rightArm = armGroup2;
+            
+            // Legs (using cylinder with sphere ends)
+            const legGroup1 = new THREE.Group();
+            const legCylinder1 = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.3, 0.3, 0.7, 16),
+                teddyMaterial
+            );
+            const legTop1 = new THREE.Mesh(
+                new THREE.SphereGeometry(0.3, 16, 16),
+                teddyMaterial
+            );
+            legTop1.position.y = 0.35;
+            const legBottom1 = new THREE.Mesh(
+                new THREE.SphereGeometry(0.3, 16, 16),
+                teddyMaterial
+            );
+            legBottom1.position.y = -0.35;
+            legGroup1.add(legCylinder1);
+            legGroup1.add(legTop1);
+            legGroup1.add(legBottom1);
+            legGroup1.position.set(-0.4, -1, 0);
+            legGroup1.rotation.z = 0.1;
+            group.add(legGroup1);
+            
+            const legGroup2 = new THREE.Group();
+            const legCylinder2 = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.3, 0.3, 0.7, 16),
+                teddyMaterial
+            );
+            const legTop2 = new THREE.Mesh(
+                new THREE.SphereGeometry(0.3, 16, 16),
+                teddyMaterial
+            );
+            legTop2.position.y = 0.35;
+            const legBottom2 = new THREE.Mesh(
+                new THREE.SphereGeometry(0.3, 16, 16),
+                teddyMaterial
+            );
+            legBottom2.position.y = -0.35;
+            legGroup2.add(legCylinder2);
+            legGroup2.add(legTop2);
+            legGroup2.add(legBottom2);
+            legGroup2.position.set(0.4, -1, 0);
+            legGroup2.rotation.z = -0.1;
+            group.add(legGroup2);
+            
+            return group;
+        }
+        
+        teddy.group = createTeddyBear();
+        teddy.isHugging = false;
+        teddy.group.scale.set(1.5, 1.5, 1.5);
+        teddy.group.position.y = -0.5;
+        scene.add(teddy.group);
+        
+        // Mouse interaction
+        let isDragging = false;
+        let previousMouseX = 0;
+        let previousMouseY = 0;
+        let rotationVelocity = { x: 0, y: 0 };
+        
+        canvas.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            previousMouseX = e.clientX;
+            previousMouseY = e.clientY;
+        });
+        
+        canvas.addEventListener('mousemove', (e) => {
+            if (isDragging) {
+                const deltaX = e.clientX - previousMouseX;
+                const deltaY = e.clientY - previousMouseY;
+                
+                rotationVelocity.y = deltaX * 0.01;
+                rotationVelocity.x = deltaY * 0.01;
+                
+                previousMouseX = e.clientX;
+                previousMouseY = e.clientY;
+            } else {
+                // Look at cursor
+                const rect = canvas.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+                const y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+                
+                if (teddy.parts.head) {
+                    teddy.parts.head.rotation.y = x * 0.3;
+                    teddy.parts.head.rotation.x = y * 0.2;
+                }
+            }
+        });
+        
+        canvas.addEventListener('mouseup', () => {
+            isDragging = false;
+        });
+        
+        canvas.addEventListener('mouseleave', () => {
+            isDragging = false;
+        });
+        
+        // Click to hug
+        canvas.addEventListener('click', () => {
+            if (!teddy.isHugging) {
+                hugAnimation();
+                createFloatingHearts();
+            }
+        });
+        
+        // Touch support
+        canvas.addEventListener('touchstart', (e) => {
+            isDragging = true;
+            previousMouseX = e.touches[0].clientX;
+            previousMouseY = e.touches[0].clientY;
+        });
+        
+        canvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            if (isDragging) {
+                const deltaX = e.touches[0].clientX - previousMouseX;
+                const deltaY = e.touches[0].clientY - previousMouseY;
+                
+                rotationVelocity.y = deltaX * 0.01;
+                rotationVelocity.x = deltaY * 0.01;
+                
+                previousMouseX = e.touches[0].clientX;
+                previousMouseY = e.touches[0].clientY;
+            }
+        });
+        
+        canvas.addEventListener('touchend', () => {
+            isDragging = false;
+            if (!teddy.isHugging) {
+                hugAnimation();
+                createFloatingHearts();
+            }
+        });
+        
+        // Hug animation
+        function hugAnimation() {
+            teddy.isHugging = true;
+            const duration = 1000;
+            const startTime = Date.now();
+            
+            const initialLeftArmRotation = teddy.parts.leftArm.rotation.z;
+            const initialRightArmRotation = teddy.parts.rightArm.rotation.z;
+            
+            function animate() {
+                const elapsed = Date.now() - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = easeInOutCubic(progress);
+                
+                if (progress < 0.5) {
+                    teddy.parts.leftArm.rotation.z = initialLeftArmRotation + eased * 2 * (Math.PI / 3);
+                    teddy.parts.rightArm.rotation.z = initialRightArmRotation - eased * 2 * (Math.PI / 3);
+                } else {
+                    const reverseEased = easeInOutCubic((progress - 0.5) * 2);
+                    teddy.parts.leftArm.rotation.z = initialLeftArmRotation + (1 - reverseEased) * (Math.PI / 3);
+                    teddy.parts.rightArm.rotation.z = initialRightArmRotation - (1 - reverseEased) * (Math.PI / 3);
+                }
+                
+                if (progress < 1) {
+                    requestAnimationFrame(animate);
+                } else {
+                    teddy.isHugging = false;
+                }
+            }
+            animate();
+        }
+        
+        function easeInOutCubic(t) {
+            return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        }
+        
+        // Floating hearts
+        function createFloatingHearts() {
+            const container = document.getElementById('heart-container');
+            const hearts = ['❤️', '💕', '💖', '💗', '💓'];
+            
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-heart';
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = (canvas.offsetLeft + canvas.offsetWidth / 2 - 10 + (Math.random() - 0.5) * 100) + 'px';
+                    heart.style.top = (canvas.offsetTop + canvas.offsetHeight / 2) + 'px';
+                    container.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 100);
+            }
+        }
+        
+        // Breathing animation
+        let breathPhase = 0;
+        
+        // Animation loop
+        function animate() {
+            requestAnimationFrame(animate);
+            
+            const delta = clock.getDelta();
+            
+            // Apply rotation velocity with damping
+            if (!isDragging) {
+                rotationVelocity.x *= 0.95;
+                rotationVelocity.y *= 0.95;
+            }
+            
+            teddy.group.rotation.y += rotationVelocity.y;
+            teddy.group.rotation.x += rotationVelocity.x;
+            
+            // Gentle idle breathing
+            breathPhase += delta;
+            const breathScale = 1.5 + Math.sin(breathPhase * 2) * 0.03;
+            teddy.group.scale.set(1.5, breathScale, 1.5);
+            
+            renderer.render(scene, camera);
+        }
+        animate();
+        
+        // Handle resize
+        window.addEventListener('resize', () => {
+            camera.aspect = canvas.clientWidth / canvas.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(canvas.clientWidth, canvas.clientHeight);
+        });
+    </script>
+</body>
+</html>
